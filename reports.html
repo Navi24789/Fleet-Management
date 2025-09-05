@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Reports & Analytics</h2>
+</div>
+
+<div class="row g-4">
+  <!-- Technician Workload Chart -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInLeft">
+      <div class="card-header fw-bold">Technician Workload</div>
+      <div class="card-body">
+        <canvas id="workloadChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Status Chart -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInRight">
+      <div class="card-header fw-bold">Task Status Distribution</div>
+      <div class="card-body">
+        <canvas id="statusChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-3">
+  <!-- Overdue Tasks Trend -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInUp">
+      <div class="card-header fw-bold">Overdue Tasks Trend</div>
+      <div class="card-body">
+        <canvas id="overdueChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicles by Type -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInUp">
+      <div class="card-header fw-bold">Vehicles by Type</div>
+      <div class="card-body">
+        <canvas id="vehicleChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Technician Workload
+  new Chart(document.getElementById('workloadChart'), {
+    type: 'bar',
+    data: {
+      labels: [{% for w in workload %}'{{ w["name"] }}',{% endfor %}],
+      datasets: [{
+        label: 'Active Tasks',
+        data: [{% for w in workload %}{{ w["active"] }},{% endfor %}],
+        backgroundColor: '#3b82f6'
+      }]
+    }
+  });
+
+  // Task Status
+  new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Pending', 'Completed', 'Overdue'],
+      datasets: [{
+        data: [{{ pending_tasks }}, {{ completed_tasks }}, {{ overdue }}],
+        backgroundColor: ['#facc15','#22c55e','#ef4444']
+      }]
+    }
+  });
+
+  // Overdue Trend (dummy data + live overdue)
+  new Chart(document.getElementById('overdueChart'), {
+    type: 'line',
+    data: {
+      labels: ['Week 1','Week 2','Week 3','Week 4'],
+      datasets: [{
+        label: 'Overdue Tasks',
+        data: [2, 3, 1, {{ overdue }}],
+        borderColor: '#ef4444',
+        fill: false,
+        tension: 0.3
+      }]
+    }
+  });
+
+  // Vehicles by Type
+  new Chart(document.getElementById('vehicleChart'), {
+    type: 'pie',
+    data: {
+      labels: ['Truck','Van','Motorcycle','Car'],
+      datasets: [{
+        data: [
+          {{ vehicles | selectattr("vtype","equalto","Truck") | list | length }},
+          {{ vehicles | selectattr("vtype","equalto","Van") | list | length }},
+          {{ vehicles | selectattr("vtype","equalto","Motorcycle") | list | length }},
+          {{ vehicles | selectattr("vtype","equalto","Car") | list | length }}
+        ],
+        backgroundColor: ['#2563eb','#10b981','#f59e0b','#9333ea']
+      }]
+    }
+  });
+</script>
+{% endblock %}

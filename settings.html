@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Settings</h2>
+</div>
+
+<div class="row g-4">
+  <!-- Theme Settings -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInLeft">
+      <div class="card-header fw-bold">Theme</div>
+      <div class="card-body">
+        <p class="text-muted">Switch between light and dark theme.</p>
+        <button class="btn btn-dark" onclick="setTheme('dark')"><i class="bi bi-moon"></i> Dark</button>
+        <button class="btn btn-light" onclick="setTheme('light')"><i class="bi bi-brightness-high"></i> Light</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technician Settings -->
+  <div class="col-md-6">
+    <div class="card shadow-sm animate__animated animate__fadeInRight">
+      <div class="card-header fw-bold">Technician Workload</div>
+      <div class="card-body">
+        <p class="text-muted">Default max active tasks per technician: <b>3</b></p>
+        <input type="number" id="maxTasks" class="form-control w-50 mb-2" value="3" min="1" max="10">
+        <button class="btn btn-primary" onclick="saveMaxTasks()"><i class="bi bi-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Save theme preference
+  function setTheme(mode) {
+    localStorage.setItem("theme", mode);
+    document.body.className = mode === "dark" ? "dark-theme" : "";
+  }
+
+  // Apply saved theme
+  window.onload = function() {
+    let theme = localStorage.getItem("theme");
+    if(theme === "dark") document.body.className = "dark-theme";
+  }
+
+  // Save max tasks (local only, can be extended to DB)
+  function saveMaxTasks() {
+    let val = document.getElementById("maxTasks").value;
+    localStorage.setItem("maxTasks", val);
+    alert("✅ Max active tasks per technician saved: " + val);
+  }
+</script>
+{% endblock %}

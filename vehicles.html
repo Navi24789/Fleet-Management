@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Vehicles</h2>
+</div>
+
+<div class="card shadow-sm animate__animated animate__fadeIn">
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Depot</th>
+          <th>Mileage</th>
+          <th>Last Service</th>
+          <th>Interval</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+        <tr>
+          <td><span class="fw-bold">{{ v['id'] }}</span></td>
+          <td>{{ v['vtype'] }}</td>
+          <td>{{ v['depot'] }}</td>
+          <td>{{ v['mileage'] }} km</td>
+          <td>{{ v['last_service'] }}</td>
+          <td><span class="badge bg-info">{{ v['interval'] }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

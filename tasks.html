@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Tasks</h2>
+</div>
+
+<div class="card shadow-sm animate__animated animate__fadeIn">
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Vehicle</th>
+          <th>Depot</th>
+          <th>Scheduled Date</th>
+          <th>Status</th>
+          <th>Technician</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td>#{{ t['id'] }}</td>
+          <td>{{ t['vehicle_id'] }} ({{ t['vtype'] }})</td>
+          <td>{{ t['vdepot'] }}</td>
+          <td>{{ t['scheduled_date'] }}</td>
+          <td>
+            {% if t['status'] == 'completed' %}
+              <span class="badge bg-success">Completed</span>
+            {% elif t['status'] == 'pending' %}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ t['status'] }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if t['tech_name'] %}
+              {{ t['tech_name'] }}
+            {% else %}
+              <span class="text-muted">Unassigned</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if t['status'] != 'completed' %}
+              <a href="{{ url_for('complete_task', task_id=t['id']) }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-check2-square"></i> Complete
+              </a>
+            {% else %}
+              <span class="text-muted">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
